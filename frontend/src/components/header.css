@@ -1,0 +1,20 @@
+.site-header {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.site-header__tabs {
+  display: flex;
+  width: min(100%, 30rem);
+  border: 1px solid var(--border);
+  background: var(--muted);
+}
+
+.site-header__tab {
+  margin: 4px;
+  flex: 1;
+  min-width: 0;
+  border-radius: 0;
+  text-decoration: none;
+}

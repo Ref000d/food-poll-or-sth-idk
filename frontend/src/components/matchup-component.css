@@ -1,0 +1,17 @@
+.max-w-sm {
+  margin: 20px;
+}
+.button {
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+.container {
+  display: flex;
+  gap: 24px;
+}
+
+.middle-text {
+  margin-right: 8px;
+  margin-left: 8px;
+}
