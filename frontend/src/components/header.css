@@ -17,4 +17,14 @@
   min-width: 0;
   border-radius: 0;
   text-decoration: none;
+  transition:
+    background-color 160ms ease-in-out,
+    color 160ms ease-in-out,
+    transform 160ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__tab {
+    transition: none;
+  }
 }

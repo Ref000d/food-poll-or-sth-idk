@@ -25,6 +25,7 @@ function Header() {
                   size: 'sm',
                 }),
                 'site-header__tab',
+                !isActive && 'hover:scale-[1.05]',
               )
             }
           >
