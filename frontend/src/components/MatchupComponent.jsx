@@ -9,7 +9,10 @@ function MatchupComponent() {
   const location = useLocation();
   const [selectedId, setSelectedId] = useState(null);
   const [matchups, setMatchups] = useState([]);
+  const [pairToken, setPairToken] = useState(null);
   const [error, setError] = useState('');
+  const [voteError, setVoteError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [refreshVersion, setRefreshVersion] = useState(0);
   const [completedRequestKey, setCompletedRequestKey] = useState(null);
   const requestKey = `${location.key}:${refreshVersion}`;
@@ -25,8 +28,12 @@ function MatchupComponent() {
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error ?? `Request failed: ${response.status}`);
-        if (!Array.isArray(data) || data.length !== 2) {
-          throw new Error('Expected two foods.');
+        if (
+          !Array.isArray(data?.foods) ||
+          data.foods.length !== 2 ||
+          typeof data.token !== 'string'
+        ) {
+          throw new Error('Expected two foods and a pair token.');
         }
         return data;
       })
@@ -38,7 +45,9 @@ function MatchupComponent() {
         if (controller.signal.aborted) return;
 
         setError('');
-        setMatchups(data);
+        setVoteError('');
+        setMatchups(data.foods);
+        setPairToken(data.token);
         setSelectedId(null);
       })
       .catch((err) => {
@@ -57,27 +66,31 @@ function MatchupComponent() {
 
 
   async function submitVote() {
-    const loserId = matchups.find((food) => food.food_id !== selectedId)?.food_id;
-    if (!selectedId || !loserId) return;
+    if (!selectedId || !pairToken || isSubmitting) return;
 
+    setIsSubmitting(true);
+    setVoteError('');
     try {
       const response = await fetch('http://localhost:3001/api/submitvote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json'},
-        body: JSON.stringify({ 
+        body: JSON.stringify({
+          token: pairToken,
           winnerId: selectedId,
-          loserId: loserId })
+        })
       });
 
       const result = await response.json();
       if (!response.ok) {
         throw new Error(result.error ?? result.message ?? `Request failed: ${response.status}`);
       }
-      console.log(result.message);
 
+      setPairToken(null);
       setRefreshVersion((version) => version + 1);
     } catch(err) {
-      console.error('Vote submission failed: ', err);
+      setVoteError(err instanceof Error ? err.message : 'Could not submit your vote.');
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -170,16 +183,37 @@ function MatchupComponent() {
             })}
           </div>
           <div className="mt-4 flex justify-center px-0 sm:mt-6">
+            {voteError ? (
+              <div
+                role="alert"
+                className="flex w-full max-w-sm flex-col items-center gap-3 border border-destructive/30 bg-destructive/10 p-4 text-center text-sm text-destructive"
+              >
+                <p>{voteError}</p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    setVoteError('');
+                    setPairToken(null);
+                    setRefreshVersion((version) => version + 1);
+                  }}
+                >
+                  Get a new matchup
+                </Button>
+              </div>
+            ) : (
             <Button
               onClick={submitVote}
               size="lg"
               className="w-full max-w-sm text-base font-bold normal-case tracking-normal transition-transform enabled:hover:scale-[1.05] disabled:opacity-100 motion-reduce:transition-none sm:w-48"
               type="button"
-              disabled={selectedId === null}
-              variant={selectedId === null ? 'secondary' : 'default'}
+              disabled={selectedId === null || !pairToken || isSubmitting}
+              variant={selectedId === null || isSubmitting ? 'secondary' : 'default'}
             >
-              Submit Vote
+              {isSubmitting ? 'Submitting…' : 'Submit Vote'}
             </Button>
+            )}
           </div>
         </>
       )}

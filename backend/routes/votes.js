@@ -1,26 +1,27 @@
 import express from 'express';
+import { createHash } from 'node:crypto';
 import pool from '../db.js';
 import RatingCalc from '../utils/RatingCalc.js';
 
 const router = express.Router();
 
-// POST /api/submitvote accepts { winnerId, loserId } and records the result.
+// POST /api/submitvote accepts { token, winnerId } and records the result.
 router.post('/', async (req, res) => {
-    const { winnerId, loserId } = req.body ?? {};
+    const { token, winnerId } = req.body ?? {};
     const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const tokenPattern = /^[A-Za-z0-9_-]{43}$/;
 
     if (
         typeof winnerId !== 'string' ||
-        typeof loserId !== 'string' ||
         !uuidPattern.test(winnerId) ||
-        !uuidPattern.test(loserId) ||
-        winnerId.toLowerCase() === loserId.toLowerCase()
+        typeof token !== 'string' ||
+        !tokenPattern.test(token)
     ) {
-        return res.status(400).json({ error: 'Provide distinct, valid winnerId and loserId UUIDs.' });
+        return res.status(400).json({ error: 'Provide a valid pair token and winnerId UUID.' });
     }
 
     const normalizedWinnerId = winnerId.toLowerCase();
-    const normalizedLoserId = loserId.toLowerCase();
+    const tokenHash = createHash('sha256').update(token).digest('hex');
     let client;
     let trxRunning = false;
 
@@ -31,6 +32,32 @@ router.post('/', async (req, res) => {
 
         // Serialize vote transactions to avoid deadlocks while locking both foods.
         await client.query('SELECT pg_advisory_xact_lock(9071206)');
+
+        const challengeResult = await client.query(`
+            DELETE FROM matchup_challenges
+            WHERE token_hash = $1
+              AND expires_at > clock_timestamp()
+            RETURNING food_a_id, food_b_id
+        `, [tokenHash]);
+
+        if (challengeResult.rows.length === 0) {
+            await client.query('ROLLBACK');
+            trxRunning = false;
+            return res.status(409).json({ error: 'This pair token is invalid, expired, or already used.' });
+        }
+
+        const [foodAId, foodBId] = [
+            challengeResult.rows[0].food_a_id.toLowerCase(),
+            challengeResult.rows[0].food_b_id.toLowerCase(),
+        ];
+
+        if (normalizedWinnerId !== foodAId && normalizedWinnerId !== foodBId) {
+            await client.query('ROLLBACK');
+            trxRunning = false;
+            return res.status(400).json({ error: 'The winner must be one of the foods in this pair.' });
+        }
+
+        const normalizedLoserId = normalizedWinnerId === foodAId ? foodBId : foodAId;
 
         const winnerResult = await client.query(`
             SELECT rating

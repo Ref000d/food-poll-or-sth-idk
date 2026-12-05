@@ -11,7 +11,16 @@ const PORT = 3001;
 
 const app = express();
 
-app.use(cors());
+const allowedOrigins = (process.env.FRONTEND_ORIGINS ?? 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+app.use(cors({
+    origin(origin, callback) {
+        callback(null, !origin || allowedOrigins.includes(origin));
+    },
+}));
 app.use(express.json());
 
 
