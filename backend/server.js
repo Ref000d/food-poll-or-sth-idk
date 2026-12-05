@@ -3,7 +3,9 @@ import 'dotenv/config';
 import cors from 'cors';
 import statusRouter from './routes/status.js';
 import dbCheckRouter from './routes/db-check.js';
-
+import matchUpRouter from './routes/matchup.js';
+import votesRouter from './routes/votes.js';
+import leaderboardRouter from './routes/leaderboard.js';
 
 const PORT = process.env.PORT ?? 3002;
 
@@ -38,6 +40,9 @@ app.get('/api', (req, res) => {
 // API ROUTES
 app.use('/api/status', statusRouter);
 app.use('/api/db-check', dbCheckRouter);
+app.use('/api/matchup/next', matchUpRouter);
+app.use('/api/votes', votesRouter);
+app.use('/api/leaderboard', leaderboardRouter);
 
 
 // A universal error handler ig
