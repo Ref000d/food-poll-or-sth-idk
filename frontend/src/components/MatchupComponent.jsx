@@ -151,7 +151,7 @@ function MatchupComponent() {
                       alt={item.food_name}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[4/3] w-full rounded-md object-cover"
+                      className="aspect-[4/3] w-full object-cover"
                     />
                   </CardContent>
                   <span
@@ -160,7 +160,7 @@ function MatchupComponent() {
                       buttonVariants({
                         variant: isSelected ? 'default' : 'secondary',
                       }),
-                      'mx-6 mb-6 mt-auto w-[calc(100%-3rem)] justify-center',
+                      'mx-6 mb-2 mt-auto w-[calc(100%-3rem)] justify-center',
                     )}
                   >
                     {isSelected ? 'Selected' : 'Select'}

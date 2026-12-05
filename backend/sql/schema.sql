@@ -9,13 +9,6 @@ CREATE TABLE food (
     rating INT NOT NULL DEFAULT 800
 );
 
-CREATE TABLE royal_lineage (
-    food_id UUID references food(food_id) ON DELETE CASCADE,
-    start_timestamp TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    end_timestamp TIMESTAMPTZ,
-    PRIMARY KEY (food_id, start_timestamp),
-    CHECK(end_timestamp IS NULL OR end_timestamp > start_timestamp)
-);
 
 CREATE TABLE matchups (
     id BIGINT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
@@ -26,10 +19,6 @@ CREATE TABLE matchups (
     matchup_time TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CHECK(winner_id <> loser_id)
 );
-
-CREATE UNIQUE INDEX one_ruling_monarch
-ON royal_lineage ((true))
-WHERE end_timestamp IS NULL;
 
 CREATE INDEX ranking ON food(rating DESC, wins DESC, losses ASC, food_name ASC);
 CREATE INDEX matchup_winner ON matchups(winner_id, matchup_time DESC);

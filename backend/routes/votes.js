@@ -29,7 +29,7 @@ router.post('/', async (req, res) => {
         await client.query('BEGIN');
         trxRunning = true;
 
-        // Serialize votes so the global high-score and active reign cannot race.
+        // Serialize vote transactions to avoid deadlocks while locking both foods.
         await client.query('SELECT pg_advisory_xact_lock(9071206)');
 
         const winnerResult = await client.query(`
@@ -53,8 +53,6 @@ router.post('/', async (req, res) => {
 
         const winnerRating = winnerResult.rows[0].rating;
         const loserRating = loserResult.rows[0].rating;
-        const maxRatingResult = await client.query('SELECT MAX(rating) AS current_max FROM food');
-        const currentMaxRating = maxRatingResult.rows[0].current_max;
 
         const { newWinnerRating, newLoserRating } = RatingCalc({ winnerRating, loserRating });
 
@@ -73,32 +71,6 @@ router.post('/', async (req, res) => {
             (winner_id, loser_id, winner_rating_after, loser_rating_after)
             VALUES ($1, $2, $3, $4);
         `, [normalizedWinnerId, normalizedLoserId, newWinnerRating, newLoserRating]);
-
-        if (newWinnerRating > currentMaxRating) {
-            const reigningFood = await client.query(`
-                SELECT food_id
-                FROM royal_lineage
-                WHERE end_timestamp IS NULL
-                FOR UPDATE
-            `);
-
-            if (reigningFood.rows[0]?.food_id !== normalizedWinnerId) {
-                const timestampResult = await client.query(
-                    'SELECT clock_timestamp() AS transition_time',
-                );
-                const transitionTime = timestampResult.rows[0].transition_time;
-
-                await client.query(`
-                    UPDATE royal_lineage
-                    SET end_timestamp = $1
-                    WHERE end_timestamp IS NULL
-                `, [transitionTime]);
-                await client.query(`
-                    INSERT INTO royal_lineage (food_id, start_timestamp)
-                    VALUES ($1, $2)
-                `, [normalizedWinnerId, transitionTime]);
-            }
-        }
 
         await client.query('COMMIT');
         trxRunning = false;

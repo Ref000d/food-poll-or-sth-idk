@@ -62,19 +62,4 @@ JOIN food AS winner ON winner.food_name = matchup.winner_name
 JOIN food AS loser ON loser.food_name = matchup.loser_name
 ORDER BY matchup.matchup_number;
 
-INSERT INTO royal_lineage (food_id, start_timestamp, end_timestamp)
-SELECT
-    food.food_id,
-    reign.start_timestamp,
-    reign.end_timestamp
-FROM (
-    VALUES
-        ('Bangi', NOW() - INTERVAL '30 days', NOW() - INTERVAL '24 days'),
-        ('Pizza', NOW() - INTERVAL '24 days', NOW() - INTERVAL '18 days'),
-        ('Ramen', NOW() - INTERVAL '18 days', NOW() - INTERVAL '12 days'),
-        ('Sushi', NOW() - INTERVAL '12 days', NOW() - INTERVAL '6 days'),
-        ('Falafel', NOW() - INTERVAL '6 days', NULL::timestamptz)
-) AS reign(food_name, start_timestamp, end_timestamp)
-JOIN food ON food.food_name = reign.food_name;
-
 COMMIT;

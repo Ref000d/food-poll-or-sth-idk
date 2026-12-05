@@ -135,7 +135,15 @@ function FoodDetailsDialog({ food, onClose }) {
                       <CardContent className="grid grid-cols-2 gap-3 pt-4">
                         <div>
                           <p className="text-xs uppercase tracking-wide text-muted-foreground">Rating</p>
-                          <p className="mt-1 text-2xl font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+                          <p
+                            className={`mt-1 text-2xl font-bold tabular-nums ${
+                              selectedDetails.food.rating > 0
+                                ? 'text-emerald-600 dark:text-emerald-400'
+                                : selectedDetails.food.rating < 0
+                                  ? 'text-red-600 dark:text-red-400'
+                                  : 'text-muted-foreground'
+                            }`}
+                          >
                             {selectedDetails.food.rating}
                           </p>
                         </div>
