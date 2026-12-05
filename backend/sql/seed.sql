@@ -1,16 +1,16 @@
 BEGIN;
 
 INSERT INTO food (food_name, food_desc, img_url, wins, losses, rating) VALUES
-    ('Bangi', 'A sweet, refreshing melon.', 'https://placehold.co/640x480?text=Bangi', 3, 3, 776),
-    ('Pizza', 'A classic pizza, without pineapple.', 'https://placehold.co/640x480?text=Pizza', 3, 3, 786),
-    ('Ramen', 'Noodles in a savory broth.', 'https://placehold.co/640x480?text=Ramen', 3, 3, 799),
-    ('Sushi', 'Vinegared rice with a variety of toppings.', 'https://placehold.co/640x480?text=Sushi', 3, 3, 809),
-    ('Tacos', 'A tortilla filled with savory goodness.', 'https://placehold.co/640x480?text=Tacos', 3, 3, 806),
-    ('Biryani', 'Fragrant spiced rice with vegetables or meat.', 'https://placehold.co/640x480?text=Biryani', 3, 3, 803),
-    ('Poutine', 'Fries topped with cheese curds and gravy.', 'https://placehold.co/640x480?text=Poutine', 3, 3, 801),
-    ('Dumplings', 'Savory fillings wrapped in dough.', 'https://placehold.co/640x480?text=Dumplings', 3, 3, 805),
-    ('Mango Sticky Rice', 'Sweet mango served with coconut sticky rice.', 'https://placehold.co/640x480?text=Mango+Sticky+Rice', 3, 3, 807),
-    ('Falafel', 'Crispy chickpea patties with herbs and spices.', 'https://placehold.co/640x480?text=Falafel', 3, 3, 808);
+    ('Bangi', 'A sweet, refreshing melon.', 'https://upload.wikimedia.org/wikipedia/commons/0/0c/Korean_melon-Chamoe-01.jpg?utm_source=bn.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled', 3, 3, 776),
+    ('Pizza', 'A classic pizza, without pineapple.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pizza-3007395.jpg/1920px-Pizza-3007395.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail', 3, 3, 786),
+    ('Ramen', 'Noodles in a savory broth.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg/1280px-Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail', 3, 3, 799),
+    ('Sushi', 'Vinegared rice with a variety of toppings.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Typical_japanese_sushi_set.jpg/500px-Typical_japanese_sushi_set.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail', 3, 3, 809),
+    ('Tacos', 'A tortilla filled with savory goodness.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/01_Tacos_al_Pastor.jpg/500px-01_Tacos_al_Pastor.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail', 3, 3, 806),
+    ('Biryani', 'Fragrant spiced rice with vegetables or meat.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/%22Hyderabadi_Dum_Biryani%22.jpg/1920px-%22Hyderabadi_Dum_Biryani%22.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail', 3, 3, 803),
+    ('Poutine', 'Fries topped with cheese curds and gravy.', 'https://upload.wikimedia.org/wikipedia/commons/c/cc/Food_at_WIkimanian_2017_02.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled', 3, 3, 801),
+    ('Dumplings', 'Savory fillings wrapped in dough.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Pelmeni_Russian.jpg/1920px-Pelmeni_Russian.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail', 3, 3, 805),
+    ('Mango Sticky Rice', 'Sweet mango served with coconut sticky rice.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Mango_sticy_rice_%283859549574%29.jpg/500px-Mango_sticy_rice_%283859549574%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail', 3, 3, 807),
+    ('Falafel', 'Crispy chickpea patties with herbs and spices.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Falafels_2.jpg/960px-Falafels_2.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail', 3, 3, 808);
 
 INSERT INTO matchups (
     winner_id,

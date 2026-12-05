@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -7,72 +7,134 @@ import './matchup-component.css';
 function MatchupComponent() {
   const [selectedId, setSelectedId] = useState(null);
 
-  const matchups = [
-    { id: 1, name: 'Bangi', desc: '"ফলের রাজা বাঙ্গি"', imgurl: 'https://upload.wikimedia.org/wikipedia/commons/0/0c/Korean_melon-Chamoe-01.jpg?utm_source=bn.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled' },
-    { id: 2, name: 'Pizza', desc: 'Just a normal pizza. (Without pineapples tho).', imgurl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pizza-3007395.jpg/1920px-Pizza-3007395.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail'}
-  ];
+  const [matchups, setMatchups] = useState([]);
+  const [error, setError] = useState('');
+
+
+  const loadMatchups = useCallback(async () => {
+    try {
+      const response = await fetch('http://localhost:3001/api/matchup/next');
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      
+      const data = await response.json();
+      if (!Array.isArray(data) || data.length !== 2) {
+        throw new Error('Expected two foods.');
+      }
+      
+      setError('');
+      setMatchups(data);
+      setSelectedId(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not load a matchup.');
+    }
+  }, []);
+
+
+  useEffect(() => {
+    void loadMatchups();
+  }, [loadMatchups]);
+
+
+  async function submitVote() {
+    const loserId = matchups.find((food) => food.food_id !== selectedId)?.food_id;
+    if (!selectedId || !loserId) return;
+
+    try {
+      const response = await fetch('http://localhost:3001/api/submitvote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json'},
+        body: JSON.stringify({ 
+          winnerId: selectedId,
+          loserId: loserId })
+      });
+
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error ?? result.message ?? `Request failed: ${response.status}`);
+      }
+      console.log(result.message);
+      
+      await loadMatchups();
+    } catch(err) {
+      console.error('Vote submission failed: ', err);
+    }
+  }
+
 
   return (
     <>
       <h1 className="h1-title text-center text-3xl font-extrabold">
         Would you rather have...
       </h1>
-      <div className="matchup-grid">
-        {matchups.map((item) => {
-          const isSelected = selectedId === item.id;
-
-          return (
-              <Card
-                key={item.id}
-                role="button"
-                tabIndex={0}
-                aria-pressed={isSelected}
-                onClick={() => setSelectedId(item.id)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    setSelectedId(item.id);
-                  }
-                }}
-                className={`max-w-sm cursor-pointer border-2 transition-all duration-200 ease-out hover:scale-[1.02] hover:bg-accent/30 hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/30 motion-reduce:transition-none motion-reduce:hover:scale-100 ${
-                  isSelected ? 'border-primary' : 'border-transparent'
-                }`}
-              >
-                <CardHeader>
-                  <CardTitle className="text-3xl font-extrabold">
-                    {item.name}
-                  </CardTitle>
-                  <CardDescription>{item.desc}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <img src={item.imgurl} />
-                </CardContent>
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    buttonVariants({
-                      variant: isSelected ? 'default' : 'secondary',
-                    }),
-                    'button mt-auto',
-                  )}
-                >
-                  {isSelected ? 'Selected' : 'Select'}
-                </span>
-              </Card>
-          );
-        })}
-      </div>
-      <div className="vote-submit">
-        <Button
-          size="lg"
-          className="w-48 text-base font-bold normal-case tracking-normal disabled:opacity-100"
-          type="button"
-          disabled={selectedId === null}
-          variant={selectedId === null ? 'secondary' : 'default'}
+      {error ? (
+        <div
+          role="alert"
+          className="mx-auto my-8 max-w-xl border border-destructive/30 bg-destructive/10 px-6 py-5 text-center"
         >
-          Submit Vote
-        </Button>
-      </div>
+          <p className="font-semibold text-destructive">Couldn’t show data from server.</p>
+          <p className="mt-2 text-sm text-muted-foreground">{error}</p>
+        </div>
+      ) : (
+        <>
+          <div className="matchup-grid">
+            {matchups.map((item) => {
+              const isSelected = selectedId === item.food_id;
+
+              return (
+                <Card
+                  key={item.food_id}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedId(item.food_id)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setSelectedId(item.food_id);
+                    }
+                  }}
+                  className={`max-w-sm cursor-pointer border-2 transition-all duration-200 ease-out hover:scale-[1.02] hover:bg-accent/30 hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/30 motion-reduce:transition-none motion-reduce:hover:scale-100 ${
+                    isSelected ? 'border-primary' : 'border-transparent'
+                  }`}
+                >
+                  <CardHeader>
+                    <CardTitle className="text-3xl font-extrabold">
+                      {item.food_name}
+                    </CardTitle>
+                    <CardDescription>{item.food_desc}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <img src={item.img_url} />
+                  </CardContent>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      buttonVariants({
+                        variant: isSelected ? 'default' : 'secondary',
+                      }),
+                      'button mt-auto',
+                    )}
+                  >
+                    {isSelected ? 'Selected' : 'Select'}
+                  </span>
+                </Card>
+              );
+            })}
+          </div>
+          <div className="vote-submit">
+            <Button
+              onClick={submitVote}
+              size="lg"
+              className="w-48 text-base font-bold normal-case tracking-normal disabled:opacity-100"
+              type="button"
+              disabled={selectedId === null}
+              variant={selectedId === null ? 'secondary' : 'default'}
+            >
+              Submit Vote
+            </Button>
+          </div>
+        </>
+      )}
     </>
   )
 }

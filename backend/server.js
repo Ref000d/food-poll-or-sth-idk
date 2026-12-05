@@ -7,7 +7,7 @@ import matchUpRouter from './routes/matchup.js';
 import votesRouter from './routes/votes.js';
 import leaderboardRouter from './routes/leaderboard.js';
 
-const PORT = process.env.PORT ?? 3002;
+const PORT = 3001;
 
 const app = express();
 
@@ -41,7 +41,7 @@ app.get('/api', (req, res) => {
 app.use('/api/status', statusRouter);
 app.use('/api/db-check', dbCheckRouter);
 app.use('/api/matchup/next', matchUpRouter);
-app.use('/api/votes', votesRouter);
+app.use('/api/submitvote', votesRouter);
 app.use('/api/leaderboard', leaderboardRouter);
 
 
