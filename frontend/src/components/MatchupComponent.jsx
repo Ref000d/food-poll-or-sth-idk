@@ -1,14 +1,18 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
+import { useLocation } from 'react-router-dom';
 import './matchup-component.css';
 
 function MatchupComponent() {
+  const location = useLocation();
   const [selectedId, setSelectedId] = useState(null);
 
   const [matchups, setMatchups] = useState([]);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
 
 
   const loadMatchups = useCallback(async () => {
@@ -26,13 +30,15 @@ function MatchupComponent() {
       setSelectedId(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not load a matchup.');
+    } finally {
+      setLoading(false);
     }
   }, []);
 
 
   useEffect(() => {
     void loadMatchups();
-  }, [loadMatchups]);
+  }, [loadMatchups, location.key]);
 
 
   async function submitVote() {
@@ -53,7 +59,8 @@ function MatchupComponent() {
         throw new Error(result.error ?? result.message ?? `Request failed: ${response.status}`);
       }
       console.log(result.message);
-      
+
+      setLoading(true);
       await loadMatchups();
     } catch(err) {
       console.error('Vote submission failed: ', err);
@@ -66,7 +73,24 @@ function MatchupComponent() {
       <h1 className="h1-title text-center text-3xl font-extrabold">
         Would you rather have...
       </h1>
-      {error ? (
+      {loading ? (
+        <div role="status" className="matchup-grid">
+          <span className="sr-only">Loading matchups...</span>
+          {Array.from({ length: 2 }, (_, index) => (
+            <Card key={index} aria-hidden="true" className="w-full max-w-sm">
+              <CardHeader>
+                <Skeleton className="h-9 w-3/4" />
+                <Skeleton className="mt-2 h-4 w-full" />
+                <Skeleton className="mt-2 h-4 w-2/3" />
+              </CardHeader>
+              <CardContent>
+                <Skeleton className="aspect-[4/3] w-full" />
+              </CardContent>
+              <Skeleton className="mx-6 mb-6 h-10" />
+            </Card>
+          ))}
+        </div>
+      ) : error ? (
         <div
           role="alert"
           className="mx-auto my-8 max-w-xl border border-destructive/30 bg-destructive/10 px-6 py-5 text-center"
@@ -93,7 +117,7 @@ function MatchupComponent() {
                       setSelectedId(item.food_id);
                     }
                   }}
-                  className={`max-w-sm cursor-pointer border-2 transition-all duration-200 ease-out hover:scale-[1.02] hover:bg-accent/30 hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/30 motion-reduce:transition-none motion-reduce:hover:scale-100 ${
+                  className={`w-full max-w-sm cursor-pointer border-2 transition-all duration-200 ease-out hover:scale-[1.02] hover:bg-accent/30 hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/30 motion-reduce:transition-none motion-reduce:hover:scale-100 ${
                     isSelected ? 'border-primary' : 'border-transparent'
                   }`}
                 >
@@ -104,7 +128,7 @@ function MatchupComponent() {
                     <CardDescription>{item.food_desc}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <img src={item.img_url} />
+                    <img src={item.img_url} loading="lazy" />
                   </CardContent>
                   <span
                     aria-hidden="true"
