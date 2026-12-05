@@ -1,3 +1,4 @@
+import { useLayoutEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import About from './pages/About.jsx';
@@ -6,9 +7,24 @@ import Leaderboard from './pages/Leaderboard.jsx';
 import './App.css';
 
 function App() {
+  const [theme, setTheme] = useState(() =>
+    window.localStorage.getItem('food-poll-theme') === 'light' ? 'light' : 'dark',
+  );
+
+  useLayoutEffect(() => {
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.style.colorScheme = theme;
+    window.localStorage.setItem('food-poll-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
     <BrowserRouter>
-      <Header />
+      <Header theme={theme} onToggleTheme={toggleTheme} />
       <Routes>
         <Route path="/" element={<Navigate to="/vote" replace />} />
         <Route path="/vote" element={<Home />} />

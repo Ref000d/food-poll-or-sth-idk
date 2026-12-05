@@ -1,4 +1,5 @@
 .site-header {
+  position: relative;
   display: flex;
   justify-content: center;
   padding: 1rem;
@@ -11,6 +12,13 @@
   background: var(--muted);
 }
 
+.site-header__theme-toggle {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+}
+
 .site-header__tab {
   margin: 4px;
   flex: 1;
@@ -21,6 +29,17 @@
     background-color 160ms ease-in-out,
     color 160ms ease-in-out,
     transform 160ms ease-in-out;
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding-top: 3.5rem;
+  }
+
+  .site-header__theme-toggle {
+    top: 0.75rem;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
