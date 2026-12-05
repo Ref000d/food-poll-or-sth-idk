@@ -1,0 +1,8 @@
+BEGIN;
+
+DROP TABLE IF EXISTS matchups;
+DROP TABLE IF EXISTS royal_lineage;
+DROP TABLE IF EXISTS food;
+
+COMMIT;
+

@@ -8,14 +8,14 @@ function MatchupComponent() {
   const [selectedId, setSelectedId] = useState(null);
 
   const matchups = [
-    { id: 1, name: 'Bangi', desc: 'ফলের রাজা বাঙ্গি', imgurl: 'https://upload.wikimedia.org/wikipedia/commons/0/0c/Korean_melon-Chamoe-01.jpg?utm_source=bn.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled' },
+    { id: 1, name: 'Bangi', desc: '"ফলের রাজা বাঙ্গি"', imgurl: 'https://upload.wikimedia.org/wikipedia/commons/0/0c/Korean_melon-Chamoe-01.jpg?utm_source=bn.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled' },
     { id: 2, name: 'Pizza', desc: 'Just a normal pizza. (Without pineapples tho).', imgurl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pizza-3007395.jpg/1920px-Pizza-3007395.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail'}
   ];
 
   return (
     <>
       <h1 className="h1-title text-center text-3xl font-extrabold">
-        Pick one
+        Would you rather have...
       </h1>
       <div className="matchup-grid">
         {matchups.map((item) => {
