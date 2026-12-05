@@ -21,6 +21,7 @@ app.use(cors({
         callback(null, !origin || allowedOrigins.includes(origin));
     },
 }));
+
 app.use(express.json());
 
 

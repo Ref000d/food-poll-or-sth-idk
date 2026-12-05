@@ -22,7 +22,7 @@ function MatchupComponent() {
     const controller = new AbortController();
     const requestStartedAt = performance.now();
 
-    fetch('http://localhost:3001/api/matchup/next', {
+    fetch('/api/matchup/next', {
       signal: controller.signal,
     })
       .then(async (response) => {
@@ -71,7 +71,7 @@ function MatchupComponent() {
     setIsSubmitting(true);
     setVoteError('');
     try {
-      const response = await fetch('http://localhost:3001/api/submitvote', {
+      const response = await fetch('/api/submitvote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json'},
         body: JSON.stringify({
@@ -182,7 +182,7 @@ function MatchupComponent() {
               );
             })}
           </div>
-          <div className="mt-4 flex justify-center px-0 sm:mt-6">
+          <div className="mt-4 mb-6 flex justify-center px-0 sm:mt-6">
             {voteError ? (
               <div
                 role="alert"

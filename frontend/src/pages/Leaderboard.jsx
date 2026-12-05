@@ -39,7 +39,7 @@ function Leaderboard() {
 
     async function loadLeaderboard() {
       try {
-        const response = await fetch('http://localhost:3001/api/leaderboard', {
+        const response = await fetch('/api/leaderboard', {
           signal: controller.signal,
         });
         const data = await response.json();

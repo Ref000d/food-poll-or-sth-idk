@@ -25,7 +25,7 @@ function FoodDetailsDialog({ food, onClose }) {
 
     async function loadFoodDetails() {
       try {
-        const response = await fetch(`http://localhost:3001/api/leaderboard/${foodId}`, {
+        const response = await fetch(`/api/leaderboard/${foodId}`, {
           signal: controller.signal,
         });
         const data = await response.json();
@@ -211,7 +211,7 @@ function FoodDetailsDialog({ food, onClose }) {
                     </div>
                     {selectedDetails.archNemesis ? (
                       <Card className="gap-0">
-                        <CardContent className="flex items-center justify-between gap-4 py-4">
+                        <CardContent className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
                           <div className="flex min-w-0 items-center gap-4">
                             {selectedDetails.archNemesis.img_url ? (
                               <img
@@ -220,8 +220,8 @@ function FoodDetailsDialog({ food, onClose }) {
                                 className="size-14 shrink-0 rounded-sm border object-cover"
                               />
                             ) : null}
-                            <div className="min-w-0">
-                              <p className="truncate font-semibold">
+                            <div className="min-w-0 flex-1">
+                              <p className="break-words font-semibold">
                                 {selectedDetails.archNemesis.food_name}
                               </p>
                               <p className="text-sm text-muted-foreground">
@@ -236,12 +236,9 @@ function FoodDetailsDialog({ food, onClose }) {
                               </p>
                             </div>
                           </div>
-                          <div className="shrink-0 text-right">
+                          <div className="w-full border-t pt-3 sm:w-auto sm:shrink-0 sm:border-t-0 sm:pt-0 sm:text-right">
                             <p className="font-semibold tabular-nums">
                               Rating {selectedDetails.archNemesis.rating}
-                            </p>
-                            <p className="text-sm text-muted-foreground">
-                              {selectedDetails.archNemesis.rating_gap} point rating gap
                             </p>
                           </div>
                         </CardContent>
