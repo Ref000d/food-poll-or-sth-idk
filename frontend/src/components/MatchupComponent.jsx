@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -9,36 +9,52 @@ import './matchup-component.css';
 function MatchupComponent() {
   const location = useLocation();
   const [selectedId, setSelectedId] = useState(null);
-
   const [matchups, setMatchups] = useState([]);
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(true);
-
-
-  const loadMatchups = useCallback(async () => {
-    try {
-      const response = await fetch('http://localhost:3001/api/matchup/next');
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-      
-      const data = await response.json();
-      if (!Array.isArray(data) || data.length !== 2) {
-        throw new Error('Expected two foods.');
-      }
-      
-      setError('');
-      setMatchups(data);
-      setSelectedId(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load a matchup.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
+  const [refreshVersion, setRefreshVersion] = useState(0);
+  const [completedRequestKey, setCompletedRequestKey] = useState(null);
+  const requestKey = `${location.key}:${refreshVersion}`;
+  const isLoading = completedRequestKey !== requestKey;
 
   useEffect(() => {
-    void loadMatchups();
-  }, [loadMatchups, location.key]);
+    const controller = new AbortController();
+    const requestStartedAt = performance.now();
+
+    fetch('http://localhost:3001/api/matchup/next', {
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error ?? `Request failed: ${response.status}`);
+        if (!Array.isArray(data) || data.length !== 2) {
+          throw new Error('Expected two foods.');
+        }
+        return data;
+      })
+      .then(async (data) => {
+        const remainingLoadingTime = 500 - (performance.now() - requestStartedAt);
+        if (remainingLoadingTime > 0) {
+          await new Promise((resolve) => setTimeout(resolve, remainingLoadingTime));
+        }
+        if (controller.signal.aborted) return;
+
+        setError('');
+        setMatchups(data);
+        setSelectedId(null);
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          setError(err instanceof Error ? err.message : 'Could not load a matchup.');
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setCompletedRequestKey(requestKey);
+        }
+      });
+
+    return () => controller.abort();
+  }, [requestKey]);
 
 
   async function submitVote() {
@@ -60,8 +76,7 @@ function MatchupComponent() {
       }
       console.log(result.message);
 
-      setLoading(true);
-      await loadMatchups();
+      setRefreshVersion((version) => version + 1);
     } catch(err) {
       console.error('Vote submission failed: ', err);
     }
@@ -73,7 +88,7 @@ function MatchupComponent() {
       <h1 className="h1-title text-center text-3xl font-extrabold">
         Would you rather have...
       </h1>
-      {loading ? (
+      {isLoading ? (
         <div role="status" className="matchup-grid">
           <span className="sr-only">Loading matchups...</span>
           {Array.from({ length: 2 }, (_, index) => (
