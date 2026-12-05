@@ -4,7 +4,6 @@ import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { useLocation } from 'react-router-dom';
-import './matchup-component.css';
 
 function MatchupComponent() {
   const location = useLocation();
@@ -84,12 +83,15 @@ function MatchupComponent() {
 
 
   return (
-    <>
-      <h1 className="h1-title text-center text-3xl font-extrabold">
+    <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+      <h1 className="mb-3 text-center text-2xl font-extrabold sm:mb-4 sm:text-3xl">
         Would you rather have...
       </h1>
+      <p className="mb-6 text-center text-sm text-muted-foreground sm:hidden">
+        Tap a food to choose it, then submit your vote.
+      </p>
       {isLoading ? (
-        <div role="status" className="matchup-grid">
+        <div role="status" className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 sm:gap-6">
           <span className="sr-only">Loading matchups...</span>
           {Array.from({ length: 2 }, (_, index) => (
             <Card key={index} aria-hidden="true" className="w-full max-w-sm">
@@ -108,14 +110,14 @@ function MatchupComponent() {
       ) : error ? (
         <div
           role="alert"
-          className="mx-auto my-8 max-w-xl border border-destructive/30 bg-destructive/10 px-6 py-5 text-center"
+          className="mx-auto my-8 max-w-xl border border-destructive/30 bg-destructive/10 px-4 py-5 text-center sm:px-6"
         >
           <p className="font-semibold text-destructive">Couldn’t show data from server.</p>
           <p className="mt-2 text-sm text-muted-foreground">{error}</p>
         </div>
       ) : (
         <>
-          <div className="matchup-grid">
+          <div className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 sm:gap-6">
             {matchups.map((item) => {
               const isSelected = selectedId === item.food_id;
 
@@ -124,6 +126,7 @@ function MatchupComponent() {
                   key={item.food_id}
                   role="button"
                   tabIndex={0}
+                  aria-label={`${item.food_name}${isSelected ? ', selected' : ''}`}
                   aria-pressed={isSelected}
                   onClick={() => setSelectedId(item.food_id)}
                   onKeyDown={(event) => {
@@ -132,18 +135,24 @@ function MatchupComponent() {
                       setSelectedId(item.food_id);
                     }
                   }}
-                  className={`w-full max-w-sm cursor-pointer border-2 transition-all duration-200 ease-out hover:scale-[1.02] hover:bg-accent/30 hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/30 motion-reduce:transition-none motion-reduce:hover:scale-100 ${
+                  className={`w-full max-w-sm cursor-pointer border-2 transition-all duration-200 ease-out sm:hover:scale-[1.02] hover:bg-accent/30 hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/30 motion-reduce:transition-none motion-reduce:hover:scale-100 ${
                     isSelected ? 'border-primary' : 'border-transparent'
                   }`}
                 >
                   <CardHeader>
-                    <CardTitle className="text-3xl font-extrabold">
+                    <CardTitle className="break-words text-2xl font-extrabold leading-tight sm:text-3xl">
                       {item.food_name}
                     </CardTitle>
                     <CardDescription>{item.food_desc}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <img src={item.img_url} loading="lazy" />
+                    <img
+                      src={item.img_url}
+                      alt={item.food_name}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/3] w-full rounded-md object-cover"
+                    />
                   </CardContent>
                   <span
                     aria-hidden="true"
@@ -151,7 +160,7 @@ function MatchupComponent() {
                       buttonVariants({
                         variant: isSelected ? 'default' : 'secondary',
                       }),
-                      'button mt-auto',
+                      'mx-6 mb-6 mt-auto w-[calc(100%-3rem)] justify-center',
                     )}
                   >
                     {isSelected ? 'Selected' : 'Select'}
@@ -160,11 +169,11 @@ function MatchupComponent() {
               );
             })}
           </div>
-          <div className="vote-submit">
+          <div className="mt-4 flex justify-center px-0 sm:mt-6">
             <Button
               onClick={submitVote}
               size="lg"
-              className="w-48 text-base font-bold normal-case tracking-normal disabled:opacity-100"
+              className="w-full max-w-sm text-base font-bold normal-case tracking-normal transition-transform enabled:hover:scale-[1.05] disabled:opacity-100 motion-reduce:transition-none sm:w-48"
               type="button"
               disabled={selectedId === null}
               variant={selectedId === null ? 'secondary' : 'default'}
@@ -174,7 +183,7 @@ function MatchupComponent() {
           </div>
         </>
       )}
-    </>
+    </main>
   )
 }
 

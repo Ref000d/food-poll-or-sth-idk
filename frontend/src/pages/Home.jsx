@@ -1,5 +1,7 @@
 import MatchupComponent from "@/components/MatchupComponent";
 
+
+// Actually the "vote" page
 function Home() {
   return (
     <>
