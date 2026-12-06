@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -15,11 +15,17 @@ function MatchupComponent() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [refreshVersion, setRefreshVersion] = useState(0);
   const [completedRequestKey, setCompletedRequestKey] = useState(null);
+  const requestControllerRef = useRef(null);
   const requestKey = `${location.key}:${refreshVersion}`;
+  const latestRequestKeyRef = useRef(requestKey);
   const isLoading = completedRequestKey !== requestKey;
 
   useEffect(() => {
+    latestRequestKeyRef.current = requestKey;
+    if (requestControllerRef.current) return undefined;
+
     const controller = new AbortController();
+    requestControllerRef.current = controller;
     const requestStartedAt = performance.now();
 
     fetch('/api/matchup/next', {
@@ -56,14 +62,20 @@ function MatchupComponent() {
         }
       })
       .finally(() => {
-        if (!controller.signal.aborted) {
-          setCompletedRequestKey(requestKey);
+        if (!controller.signal.aborted && requestControllerRef.current === controller) {
+          requestControllerRef.current = null;
+          setCompletedRequestKey(latestRequestKeyRef.current);
         }
       });
-
-    return () => controller.abort();
   }, [requestKey]);
 
+  useEffect(
+    () => () => {
+      requestControllerRef.current?.abort();
+      requestControllerRef.current = null;
+    },
+    [],
+  );
 
   async function submitVote() {
     if (!selectedId || !pairToken || isSubmitting) return;
@@ -100,7 +112,7 @@ function MatchupComponent() {
       <h1 className="mb-3 text-center text-2xl font-extrabold sm:mb-4 sm:text-3xl">
         Would you rather have...
       </h1>
-      <p className="mb-6 text-center text-sm text-muted-foreground sm:hidden">
+      <p className="mb-6 text-center text-sm text-muted-foreground">
         Tap a food to choose it, then submit your vote.
       </p>
       {isLoading ? (

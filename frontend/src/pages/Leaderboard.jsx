@@ -29,12 +29,16 @@ function Leaderboard() {
   const [hasLoaded, setHasLoaded] = useState(false);
   const selectedFoodId = location.state?.foodDetailsModal;
   const selectedFood = allFoods.find((food) => food.food_id === selectedFoodId) ?? null;
+  const selectedFoodRank = selectedFood
+    ? allFoods.findIndex((food) => food.food_id === selectedFood.food_id) + 1
+    : null;
   const loading = !hasLoaded;
 
   const normalizedQuery = query.trim().toLowerCase();
   const visibleFoods = allFoods
     .map((food, index) => ({ food, ranking: index + 1 }))
     .filter(({ food }) => food.food_name.toLowerCase().includes(normalizedQuery));
+  const [totalVotes, setTotalVotes] = useState(-1);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -49,12 +53,13 @@ function Leaderboard() {
         if (!response.ok) {
           throw new Error(data.error ?? `Request failed: ${response.status}`);
         }
-        if (!Array.isArray(data)) {
+        if (!Array.isArray(data.ranking)) {
           throw new Error('The server returned an invalid leaderboard.');
         }
 
         setError('');
-        setAllFoods(data);
+        setAllFoods(data.ranking);
+        setTotalVotes(data.totalVotes[0].count);
       } catch (fetchError) {
         if (!controller.signal.aborted) {
           setError(fetchError instanceof Error ? fetchError.message : 'Could not load the leaderboard.');
@@ -89,7 +94,7 @@ function Leaderboard() {
               Leaderboard
             </CardTitle>
             <CardDescription>
-              Foods ranked by rating, highest first.
+              Amjonota has decided. Total {totalVotes} votes casted.
             </CardDescription>
           </div>
           <div className="flex w-full items-center gap-3 sm:w-auto">
@@ -172,7 +177,7 @@ function Leaderboard() {
                     }`}
                   >
                     <TableCell className="font-semibold tabular-nums text-muted-foreground">
-                      {ranking}
+                      {ranking === 1 ? '👑 ' : ranking}
                     </TableCell>
                     <TableCell>
                       <button
@@ -212,7 +217,11 @@ function Leaderboard() {
           )}
         </CardContent>
       </Card>
-      <FoodDetailsDialog food={selectedFood} onClose={() => navigate(-1)} />
+      <FoodDetailsDialog
+        food={selectedFood}
+        rank={selectedFoodRank}
+        onClose={() => navigate(-1)}
+      />
     </main>
   );
 }

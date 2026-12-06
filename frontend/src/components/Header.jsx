@@ -6,7 +6,7 @@ import './header.css';
 
 const tabs = [
   { label: 'Vote', to: '/vote' },
-  { label: 'Leaderboard', to: '/leaderboard' },
+  { label: 'Rank', to: '/leaderboard' },
   { label: 'About', to: '/about' },
 ];
 

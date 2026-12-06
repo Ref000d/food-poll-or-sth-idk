@@ -9,13 +9,19 @@ const router = express.Router();
 // GET /api/leaderboard
 router.get('/', async (req, res) => {
     try {
-        const result = await pool.query(`
+        const ranking = await pool.query(`
             SELECT food_id, food_name, wins, losses, wins + losses AS matchups, rating
             FROM food
             ORDER BY rating DESC, wins DESC, losses ASC, food_name ASC
-        `)
-
-        res.json(result.rows);
+        `);
+        const voteCount = await pool.query(`
+            SELECT COUNT(*) AS count FROM matchups
+        `);
+        
+        res.json({
+            ranking: ranking.rows,
+            totalVotes: voteCount.rows,
+        });
     }
     catch (err) {
         console.log(err);

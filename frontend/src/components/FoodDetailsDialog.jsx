@@ -12,7 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 const RatingHistoryChart = lazy(() => import('@/components/RatingHistoryChart'));
 
-function FoodDetailsDialog({ food, onClose }) {
+function FoodDetailsDialog({ food, rank = null, onClose }) {
   const [details, setDetails] = useState(null);
   const [error, setError] = useState('');
   const [completedFoodId, setCompletedFoodId] = useState(null);
@@ -87,9 +87,18 @@ function FoodDetailsDialog({ food, onClose }) {
           <Dialog.Popup className="max-h-[90dvh] w-full max-w-3xl overflow-y-auto border border-border bg-background text-foreground shadow-2xl outline-none">
             <div className="flex items-start justify-between gap-4 border-b p-6">
               <div className="space-y-1">
-                <Dialog.Title className="text-2xl font-bold">
-                  {food?.food_name ?? 'Food details'}
-                </Dialog.Title>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Dialog.Title className="text-2xl font-bold">
+                    {food?.food_name ?? 'Food details'}
+                  </Dialog.Title>
+                  {rank !== null ? (
+                    <Badge
+                      className="shrink-0 rounded-full bg-emerald-500/10 px-3 py-1 tabular-nums text-emerald-700 dark:text-emerald-400"
+                    >
+                      #{rank}
+                    </Badge>
+                  ) : null}
+                </div>
                 <Dialog.Description className="text-sm text-muted-foreground">
                   Details and rating history from recorded matchups.
                 </Dialog.Description>
@@ -230,7 +239,7 @@ function FoodDetailsDialog({ food, onClose }) {
                     <div>
                       <h3 id="arch-nemesis-title" className="text-lg font-semibold">Arch nemesis</h3>
                       <p className="text-sm text-muted-foreground">
-                        Most frequent opponent; ties go to the closest current rating.
+                        Most frequent opponent.
                       </p>
                     </div>
                     {selectedDetails.archNemesis ? (
