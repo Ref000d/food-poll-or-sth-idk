@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -22,12 +22,14 @@ import FoodDetailsDialog from '@/components/FoodDetailsDialog';
 
 function Leaderboard() {
   const location = useLocation();
+  const navigate = useNavigate();
   const [allFoods, setAllFoods] = useState([]);
-  const [selectedFood, setSelectedFood] = useState(null);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
-  const [completedLocationKey, setCompletedLocationKey] = useState(null);
-  const loading = completedLocationKey !== location.key;
+  const [hasLoaded, setHasLoaded] = useState(false);
+  const selectedFoodId = location.state?.foodDetailsModal;
+  const selectedFood = allFoods.find((food) => food.food_id === selectedFoodId) ?? null;
+  const loading = !hasLoaded;
 
   const normalizedQuery = query.trim().toLowerCase();
   const visibleFoods = allFoods
@@ -59,14 +61,24 @@ function Leaderboard() {
         }
       } finally {
         if (!controller.signal.aborted) {
-          setCompletedLocationKey(location.key);
+          setHasLoaded(true);
         }
       }
     }
 
     void loadLeaderboard();
     return () => controller.abort();
-  }, [location.key]);
+  }, []);
+
+  const openFoodDetails = (food) => {
+    const currentState =
+      location.state && typeof location.state === 'object' && !Array.isArray(location.state)
+        ? location.state
+        : {};
+    navigate(`${location.pathname}${location.search}${location.hash}`, {
+      state: { ...currentState, foodDetailsModal: food.food_id },
+    });
+  };
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
@@ -154,7 +166,7 @@ function Leaderboard() {
                 {visibleFoods.map(({ food, ranking }) => (
                   <TableRow
                     key={food.food_id}
-                    onClick={() => setSelectedFood(food)}
+                    onClick={() => openFoodDetails(food)}
                     className={`cursor-pointer focus-within:bg-muted/60 ${
                       ranking === 1 ? 'bg-primary/[0.1]' : ''
                     }`}
@@ -168,7 +180,7 @@ function Leaderboard() {
                         aria-haspopup="dialog"
                         onClick={(event) => {
                           event.stopPropagation();
-                          setSelectedFood(food);
+                          openFoodDetails(food);
                         }}
                         className="rounded-sm text-left font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-ring"
                       >
@@ -200,7 +212,7 @@ function Leaderboard() {
           )}
         </CardContent>
       </Card>
-      <FoodDetailsDialog food={selectedFood} onClose={() => setSelectedFood(null)} />
+      <FoodDetailsDialog food={selectedFood} onClose={() => navigate(-1)} />
     </main>
   );
 }

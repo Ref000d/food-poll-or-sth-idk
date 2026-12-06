@@ -64,6 +64,9 @@ function FoodDetailsDialog({ food, onClose }) {
   const winPercentage = selectedDetails?.food.matchups
     ? ((Number(selectedDetails.food.wins) / Number(selectedDetails.food.matchups)) * 100).toFixed(1)
     : '0.0';
+  const lossPercentage = selectedDetails?.food.matchups
+    ? ((Number(selectedDetails.food.losses) / Number(selectedDetails.food.matchups)) * 100).toFixed(1)
+    : '0.0';
   const closeDialog = () => {
     setCompletedFoodId(null);
     onClose();
@@ -161,9 +164,30 @@ function FoodDetailsDialog({ food, onClose }) {
                           <p className="text-xs uppercase tracking-wide text-muted-foreground">Losses</p>
                           <p className="mt-1 font-semibold tabular-nums">{selectedDetails.food.losses}</p>
                         </div>
-                        <div>
-                          <p className="text-xs uppercase tracking-wide text-muted-foreground">Win %</p>
-                          <p className="mt-1 font-semibold tabular-nums">{winPercentage}%</p>
+                        <div className="col-span-2">
+                          <p className="text-xs uppercase tracking-wide text-muted-foreground">Win / Loss</p>
+                          <div className="mt-2 flex items-center gap-3">
+                            <p className="shrink-0 font-semibold tabular-nums">
+                              <span className="text-emerald-600 dark:text-emerald-400">{winPercentage}%</span>
+                              <span className="mx-1 text-muted-foreground">/</span>
+                              <span className="text-red-600 dark:text-red-400">{lossPercentage}%</span>
+                            </p>
+                            <div
+                              role="img"
+                              aria-label={`${winPercentage}% wins and ${lossPercentage}% losses`}
+                              title={`${winPercentage}% wins · ${lossPercentage}% losses`}
+                              className="flex h-3 min-w-24 flex-1 overflow-hidden rounded-full bg-muted"
+                            >
+                              <div
+                                className="h-full bg-emerald-500"
+                                style={{ width: `${winPercentage}%` }}
+                              />
+                              <div
+                                className="h-full bg-red-400"
+                                style={{ width: `${lossPercentage}%` }}
+                              />
+                            </div>
+                          </div>
                         </div>
                       </CardContent>
                     </Card>
