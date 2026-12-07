@@ -20,6 +20,36 @@ function MatchupComponent() {
   const latestRequestKeyRef = useRef(requestKey);
   const isLoading = completedRequestKey !== requestKey;
 
+  // Randomized Strings
+  const [headingText, setHeadingText] = useState('');
+  const [submitButtonText, setSubmitButtonText] = useState('');
+
+  function randomize_texts() {
+    const headingTexts = [
+      'Would you rather have...',
+      'Have one',
+      'Choose your champion',
+      'Make your tastebuds proud',
+      'Hungry? Not my concern tho',
+      'Crave one of these?',
+      'Want one?',
+      'Pick a favorite'
+    ];
+    const submitButtonTexts = [
+      'Submit vote',
+      'Abar jigay',
+      'I\'m 100% sure',
+      'Confirm choice',
+      'Lock it in',
+      'Let it cook',
+      'Smash it' 
+    ];
+
+    setHeadingText(headingTexts[Math.floor(Math.random() * headingTexts.length)]);
+    setSubmitButtonText(submitButtonTexts[Math.floor(Math.random() * submitButtonTexts.length)]);
+  }
+  
+
   useEffect(() => {
     latestRequestKeyRef.current = requestKey;
     if (requestControllerRef.current) return undefined;
@@ -52,6 +82,7 @@ function MatchupComponent() {
 
         setError('');
         setVoteError('');
+        randomize_texts();
         setMatchups(data.foods);
         setPairToken(data.token);
         setSelectedId(null);
@@ -110,10 +141,10 @@ function MatchupComponent() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
       <h1 className="mb-3 text-center text-2xl font-extrabold sm:mb-4 sm:text-3xl">
-        Would you rather have...
+        {headingText}
       </h1>
       <p className="mb-6 text-center text-sm text-muted-foreground">
-        Tap a food to choose it, then submit your vote.
+        Tap a food to choose it, then submit your pick.
       </p>
       {isLoading ? (
         <div role="status" className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 sm:gap-6">
@@ -223,7 +254,7 @@ function MatchupComponent() {
               disabled={selectedId === null || !pairToken || isSubmitting}
               variant={selectedId === null || isSubmitting ? 'secondary' : 'default'}
             >
-              {isSubmitting ? 'Submitting…' : 'Submit Vote'}
+              {isSubmitting ? 'Submitting…' : submitButtonText}
             </Button>
             )}
           </div>

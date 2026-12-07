@@ -20,7 +20,7 @@ app.layout = html.Div([
     dcc.Graph(id="live-graph", animate=False),
     dcc.Interval(
         id="graph-update",
-        interval=10,  # Update every 10ms
+        interval=10,  # Update every ms
         n_intervals=0
     ),
 ])
@@ -90,8 +90,8 @@ if __name__ == "__main__":
     # tune this shi too
     init_rating = 800
 
-    population = 500
-    true_rating = [random.randint(250,2000) for _ in range(population)]
+    population = 300
+    true_rating = [random.randint(400,1600) for _ in range(population)]
     rating = [init_rating for _ in range(population)]
     
     n = 0
