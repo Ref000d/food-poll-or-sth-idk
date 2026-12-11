@@ -13,13 +13,25 @@ function About() {
     <main className="mx-auto w-full max-w-3xl p-6">
       <Card className="about-page-card-rule">
         <CardHeader>
-          <CardTitle className="text-2xl">What is this?</CardTitle>
+          <CardTitle className="text-2xl">What to do?</CardTitle>
           <CardDescription>
             Good question.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          Hello world
+          If everything works as intended, in the voting page, you will be given two random food items to choose from.
+          <br />
+          Your task is to select the one you think you like more over the other, then submit and reload.
+          <br />
+          Simply - 
+          <br />
+          <ul className="list-disc pl-6">
+            <li>🐵👀 Monkey see </li> 
+            <li>🐵👉 Monkey pick </li> 
+            <li>🐒🔄 Monkey repeat. 100 times. Not kidding. </li> 
+          </ul>
+          <br />
+          You can go the the ranking page afterwards to see a global leaderboard of all foods, voted for and against by others.
           {/* <p className="text-sm text-muted-foreground">
             Browse the choices, cast your vote, and see which dish comes out on
             top.

@@ -94,7 +94,7 @@ function Leaderboard() {
               Leaderboard
             </CardTitle>
             <CardDescription>
-              Amjonota has decided. Total {totalVotes} votes casted.
+              Amjonota has decided. A total of {totalVotes} votes casted.
             </CardDescription>
           </div>
           <div className="flex w-full items-center gap-3 sm:w-auto">

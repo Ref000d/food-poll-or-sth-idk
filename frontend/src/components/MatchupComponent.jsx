@@ -33,7 +33,8 @@ function MatchupComponent() {
       'Hungry? Not my concern tho',
       'Crave one of these?',
       'Want one?',
-      'Pick a favorite'
+      'Pick a favorite',
+      'You are free to Eat'
     ];
     const submitButtonTexts = [
       'Submit vote',
@@ -42,7 +43,8 @@ function MatchupComponent() {
       'Confirm choice',
       'Lock it in',
       'Let it cook',
-      'Smash it' 
+      'Smash it',
+      'Rooting for it'
     ];
 
     setHeadingText(headingTexts[Math.floor(Math.random() * headingTexts.length)]);

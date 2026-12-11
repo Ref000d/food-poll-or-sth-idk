@@ -7,7 +7,7 @@ import './header.css';
 const tabs = [
   { label: 'Vote', to: '/vote' },
   { label: 'Rank', to: '/leaderboard' },
-  { label: 'About', to: '/about' },
+  { label: 'What?', to: '/about' },
 ];
 
 function Header({ theme, onToggleTheme }) {
