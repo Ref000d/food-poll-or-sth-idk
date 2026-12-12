@@ -60,11 +60,6 @@
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Meloen_vrucht_met_bloem.jpg/500px-Meloen_vrucht_met_bloem.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
-    "name": "Karanda",
-    "desc": "Carissa carandas is a species of flowering shrub in the family Apocynaceae.",
-    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Carissa_carandas_flowers.JPG/500px-Carissa_carandas_flowers.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-  },
-  {
     "name": "Cashew",
     "desc": "Cashew is the common name of a tropical evergreen tree Anacardium occidentale, in the family Anacardiaceae.",
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Cashew_apples.jpg/500px-Cashew_apples.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -155,13 +150,8 @@
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Noni_fruit_%28Morinda_citrifolia%29.jpg/500px-Noni_fruit_%28Morinda_citrifolia%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
-    "name": "White Mulberry",
-    "desc": "Morus alba, known as white mulberry, common mulberry and silkworm mulberry, is a fast-growing, small to medium-sized mulberry tree which grows to 10–20 m (33–66 ft) tall.",
-    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Rosales_-_Morus_alba_-_3.jpg/500px-Rosales_-_Morus_alba_-_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-  },
-  {
     "name": "Banana",
-    "desc": "\"Banana banana\" - any random minion",
+    "desc": "\"Banana banana\" - random minion",
     "imgurl": "https://upload.wikimedia.org/wikipedia/commons/d/de/Bananavarieties.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   {
@@ -171,7 +161,7 @@
   },
   {
     "name": "Peach",
-    "desc": "The peach (Prunus persica) is a deciduous tree that bears edible juicy fruits with various characteristics.",
+    "desc": "🍑",
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Illustration_Prunus_persica_clean_no_descr.jpg/500px-Illustration_Prunus_persica_clean_no_descr.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
