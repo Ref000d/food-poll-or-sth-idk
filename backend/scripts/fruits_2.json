@@ -1,6 +1,6 @@
 [
   {
-    "name": "Hardy Kiwi",
+    "name": "Kiwi fruit",
     "desc": "Actinidia arguta is a perennial vine native to Japan, Korea, Northern China, and the Russian Far East.",
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Weiki01.jpg/500px-Weiki01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
@@ -95,11 +95,6 @@
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/VelvetApple04_F%26S_Asit.jpg/1280px-VelvetApple04_F%26S_Asit.jpg?utm_source=bn.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
-    "name": "African Oil Palm",
-    "desc": "Elaeis guineensis is a species of palm commonly called oil palm but also sometimes African oil palm or macaw-fat.",
-    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Elaeis_guineensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-056.jpg/500px-Elaeis_guineensis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-056.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-  },
-  {
     "name": "Fig",
     "desc": "The fig is the edible fruit of Ficus carica (the common fig), a species of tree or shrub in the flowering plant family Moraceae, native to the Mediterranean region, and to western and southern Asia.",
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ficus_carica_L%2C_1771.jpg/500px-Ficus_carica_L%2C_1771.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
@@ -108,11 +103,6 @@
     "name": "Indian Plum (Boroi)",
     "desc": "Flacourtia indica (known commonly as ramontchi, governor's plum and Indian plum), is a species of flowering plant native to much of Africa and tropical and temperate parts of Asia.",
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Flacourtia_indica_fruit_in_Hyderabad_W_IMG_7482.jpg/500px-Flacourtia_indica_fruit_in_Hyderabad_W_IMG_7482.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-  },
-  {
-    "name": "Cowa Fruit",
-    "desc": "Garcinia cowa, commonly known as cowa fruit or cowa mangosteen is an evergreen plant with edible fruit native to tropical Asia, including India, Nepal, Bangladesh, Myanmar, Peninsular Malaysia, Thailand, Vietnam, Laos, Cambodia, and Yunnan in southwestern China.",
-    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Gardenology.org-IMG_8172_qsbg11mar.jpg/500px-Gardenology.org-IMG_8172_qsbg11mar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "name": "Jackfruit",
@@ -140,7 +130,7 @@
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Pitaya_cross_section_ed2.jpg/1280px-Pitaya_cross_section_ed2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   },
   {
-    "name": "Lychee",
+    "name": "Litchi",
     "desc": "Lychees ( LIE-chee, US also LEE-chee) are the fruit of the tree Litchi chinensis, the sole member of the genus Litchi, part of the soapberry family, Sapindaceae.",
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Litchi_chinensis_fruits.JPG/500px-Litchi_chinensis_fruits.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
@@ -158,11 +148,6 @@
     "name": "Sapodilla",
     "desc": "(সফেদা) Manilkara zapota, commonly known as sapodilla (Spanish: [ˌsapoˈðiʝa]), sapote, chicozapote, chico, chicoo, chicle, naseberry, nispero, or soapapple, among other names, is an evergreen tree native to southern Mexico and Central America.",
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/%E0%B4%B8%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%8B%E0%B4%9F%E0%B5%8D%E0%B4%9F.jpg/500px-%E0%B4%B8%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%8B%E0%B4%9F%E0%B5%8D%E0%B4%9F.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-  },
-  {
-    "name": "Spanish Cherry",
-    "desc": "Mimusops elengi is a medium-sized evergreen tree found in tropical forests in South Asia, Southeast Asia and northern Australia.",
-    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Spanish_cherry.jpg/500px-Spanish_cherry.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "name": "Noni",
@@ -188,11 +173,6 @@
     "name": "Peach",
     "desc": "The peach (Prunus persica) is a deciduous tree that bears edible juicy fruits with various characteristics.",
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Illustration_Prunus_persica_clean_no_descr.jpg/500px-Illustration_Prunus_persica_clean_no_descr.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-  },
-  {
-    "name": "Star Gooseberry",
-    "desc": "Phyllanthus acidus, commonly known as star gooseberry, Otaheite gooseberry, or Malay gooseberry, is a tree in the family Phyllanthaceae that bears small edible berries.",
-    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Phyll_acid_071008-0393_F_brb.jpg/500px-Phyll_acid_071008-0393_F_brb.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "name": "Pineapple",
@@ -249,14 +229,34 @@
     "desc": "The watermelon (Citrullus lanatus) is a species of flowering plant in the family Cucurbitaceae.",
     "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg/500px-Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
-  {
-    "name": "Indian Jujube",
-    "desc": "Ziziphus mauritiana, also known as Indian jujube, Indian plum, Chinese apple, ber (Hindi: बेर) and dunks, is a tropical, spiny, evergreen shrub or small tree in the buckthorn family Rhamnaceae.",
-    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Ziziphus_mauritiana_-_Jujube.jpg/500px-Ziziphus_mauritiana_-_Jujube.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-  },
   { 
     "name": "Bangi",
     "desc": "ফলের রাজা বাঙ্গি",
     "imgurl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Korean_melon-Chamoe-01.jpg?utm_source=bn.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+    "name": "Guava",
+    "desc": "নরমাল পেয়ারা",
+    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Psidium_guajava_fruit.jpg/500px-Psidium_guajava_fruit.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  },
+  {
+    "name": "Coconut",
+    "desc": "The coconut (Cocos nucifera) is a member of the palm family (Arecaceae) and the only living species of the genus Cocos.",
+    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Cocos_nucifera_%28coconut%29_2_%2839384972311%29.jpg/500px-Cocos_nucifera_%28coconut%29_2_%2839384972311%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  },
+  {
+    "name": "Grape",
+    "desc": "A grape is a fruit, botanically a berry, of the deciduous woody vines of the flowering plant genus Vitis. Grapes are a non-climacteric type of fruit, generally occurring in clusters.",
+    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Grapes%2C_Rostov-on-Don%2C_Russia.jpg/500px-Grapes%2C_Rostov-on-Don%2C_Russia.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+  },
+  {
+    "name": "Grapefruit",
+    "desc": "বাতাবিলেবু। The grapefruit (Citrus × paradisi) is a subtropical citrus tree known for its relatively large, sour to semi-sweet, somewhat bitter fruit",
+    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Caramelized_Grapefruit_at_Palace_Diner_in_Biddeford_ME.jpg/960px-Caramelized_Grapefruit_at_Palace_Diner_in_Biddeford_ME.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+    "name": "Mulberry",
+    "desc": "Mulberry",
+    "imgurl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Wild_mulberry.jpg/1280px-Wild_mulberry.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   }
 ]

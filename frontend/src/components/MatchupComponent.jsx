@@ -39,7 +39,7 @@ function MatchupComponent() {
     const submitButtonTexts = [
       'Submit vote',
       'Abar jigay',
-      'I\'m 100% sure',
+      'Yes, 100%',
       'Confirm choice',
       'Lock it in',
       'Let it cook',
@@ -203,7 +203,7 @@ function MatchupComponent() {
                     </CardTitle>
                     <CardDescription>{item.food_desc}</CardDescription>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="flex flex-1 flex-col justify-end">
                     <img
                       src={item.img_url}
                       alt={item.food_name}

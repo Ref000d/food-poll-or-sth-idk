@@ -28,10 +28,12 @@ function About() {
           <ul className="list-disc pl-6">
             <li>🐵👀 Monkey see </li> 
             <li>🐵👉 Monkey pick </li> 
-            <li>🐒🔄 Monkey repeat. 100 times. Not kidding. </li> 
+            <li>🐒🔄 Monkey repeat</li> 
           </ul>
+          Great job! Now do it 99 more times :)
           <br />
-          You can go the the ranking page afterwards to see a global leaderboard of all foods, voted for and against by others.
+          <br />
+          You can go the the ranking page afterwards to see a global leaderboard of all foods, voted by others.
           {/* <p className="text-sm text-muted-foreground">
             Browse the choices, cast your vote, and see which dish comes out on
             top.
@@ -40,16 +42,33 @@ function About() {
       </Card>
       <Card className="about-page-card-rule">
         <CardHeader>
-          <CardTitle>About FoodPoll</CardTitle>
-          <CardDescription>
-            A simple way to decide what everyone should eat.
-          </CardDescription>
+          <CardTitle className="text-2xl">What is this?</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Browse the choices, cast your vote, and see which dish comes out on
-            top.
-          </p>
+            The idea behind this project is heavily inspired (more like, copied) from a 2020 <a className="text-green-600" target="_blank" href="https://www.youtube.com/watch?v=ALy6e7GbDRQ">YouTube video</a> by Tom Scott.
+            <br />
+            The question is simple: "What is the best food item according to the general public?"
+            <br />
+            <br />
+            On every reload, the website matches up two random food items from a "carefully curated" <i>(*coughing sound)</i> list, from which user picks one as the matchup winner.
+            After each matchup, the winner's rating goes up, loser's rating goes down. And we hope that after enough head to head comparisons, we get a somewhat accurate ranking of the favorite items of everyone.
+        </CardContent>
+      </Card>
+      <Card className="about-page-card-rule">
+        <CardHeader>
+          <CardTitle className="text-2xl">Technical details</CardTitle>
+        </CardHeader>
+        <CardContent>
+            For the rating we are using the Elo model, widely used in chess and football to determine rankings. 
+            Each food item starts at an initial elo of 800, except "ফলের রাজা বাঙ্গি", which starts at 900 (being ফলের রাজা has its own privileges).
+            <br />
+            Here, we are using a standard scale factor of 400, logistic base of 10 (also standard). The K-factor is set to 128, which is a bit high, but it helps maximise chaos 🗿.
+            <br /><br />
+            If you have no idea what any of this means, congratulations! You are still a sane person. And that's also why I placed this at the very bottom so nobody would read it.
+            <br /><br /> {/* reminds me of brbr deng ngl */}
+            Here is a <a className="text-green-600" target="_blank" href="https://www.youtube.com/watch?v=ALy6e7GbDRQ">guthib</a> link if you want to poke around.
+            <br />
+            Almost all the images you see are yoinked from <a className="text-green-600" target="_blank" href="https://www.wikipedia.org/">Wikipedia</a>.
         </CardContent>
       </Card>
     </main>
