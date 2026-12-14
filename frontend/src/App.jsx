@@ -58,7 +58,7 @@ function App() {
       "🍽️", "🍴", "🥄", "🔪", "🏺"
     ];
     const emoji = foodEmojis[Math.floor(Math.random() * foodEmojis.length)];
-    document.title = `${emoji} Name suggest pls`;
+    document.title = `${emoji} Food Poll or sth idk`;
   }, []);
 
   return (
