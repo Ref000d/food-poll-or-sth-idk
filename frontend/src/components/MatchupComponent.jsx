@@ -40,7 +40,7 @@ function MatchupComponent() {
       'Hungry? Not my concern tho',
       'Crave one of these?',
       'Want one?',
-      'Pick a favorite',
+      'Pick your favorite',
       'You are free to Eat'
     ];
     const submitButtonTexts = [
