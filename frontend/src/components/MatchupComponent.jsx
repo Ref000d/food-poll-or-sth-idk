@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import SlowLoadingStatus from '@/components/SlowLoadingStatus';
 import { cn } from '@/lib/utils';
 import { useLocation } from 'react-router-dom';
 
@@ -157,14 +158,16 @@ function MatchupComponent() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
       <h1 className="mb-3 text-center text-2xl font-extrabold sm:mb-4 sm:text-3xl">
-        {headingText}
+        {headingText || 'Getting your matchup ready...'}
       </h1>
       <p className="mb-6 text-center text-sm text-muted-foreground">
-        Tap a food to choose it, then submit your pick.
+        {isLoading ? 'We’re finding two items for you to compare.' : 'Tap an item to choose it, then submit your pick.'}
       </p>
       {isLoading ? (
-        <div role="status" className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 sm:gap-6">
-          <span className="sr-only">Loading matchups...</span>
+        <div className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 sm:gap-6">
+          <div className="col-span-full">
+            <SlowLoadingStatus message="Loading matchups..." />
+          </div>
           {Array.from({ length: 2 }, (_, index) => (
             <Card key={index} aria-hidden="true" className="w-full max-w-sm">
               <CardHeader>
@@ -262,16 +265,21 @@ function MatchupComponent() {
                 </Button>
               </div>
             ) : (
-            <Button
-              onClick={submitVote}
-              size="lg"
-              className="w-full max-w-sm text-base font-bold normal-case tracking-normal transition-transform enabled:hover:scale-[1.05] disabled:opacity-100 motion-reduce:transition-none sm:w-48"
-              type="button"
-              disabled={selectedId === null || !pairToken || isSubmitting}
-              variant={selectedId === null || isSubmitting ? 'secondary' : 'default'}
-            >
-              {isSubmitting ? 'Submitting…' : submitButtonText}
-            </Button>
+              <div className="flex w-full flex-col items-center gap-3">
+                {isSubmitting ? (
+                  <SlowLoadingStatus message="Submitting your vote..." />
+                ) : null}
+                <Button
+                  onClick={submitVote}
+                  size="lg"
+                  className="w-full max-w-sm text-base font-bold normal-case tracking-normal transition-transform enabled:hover:scale-[1.05] disabled:opacity-100 motion-reduce:transition-none sm:w-48"
+                  type="button"
+                  disabled={selectedId === null || !pairToken || isSubmitting}
+                  variant={selectedId === null || isSubmitting ? 'secondary' : 'default'}
+                >
+                  {isSubmitting ? 'Submitting…' : submitButtonText}
+                </Button>
+              </div>
             )}
           </div>
         </>

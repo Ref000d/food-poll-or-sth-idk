@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import SlowLoadingStatus from '@/components/SlowLoadingStatus';
 
 const RatingHistoryChart = lazy(() => import('@/components/RatingHistoryChart'));
 
@@ -123,8 +124,8 @@ function FoodDetailsDialog({ food, rank = null, onClose }) {
 
             <div className="space-y-6 p-6">
               {isLoading ? (
-                <div role="status" className="space-y-4">
-                  <span className="sr-only">Loading food details...</span>
+                <div className="space-y-4">
+                  <SlowLoadingStatus message="Loading food details..." />
                   <Skeleton className="h-48 w-full" />
                   <Skeleton className="h-7 w-1/2" />
                   <Skeleton className="h-64 w-full" />

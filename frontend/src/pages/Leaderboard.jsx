@@ -17,6 +17,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
+import SlowLoadingStatus from '@/components/SlowLoadingStatus';
 import { Input } from '@/components/ui/input';
 import FoodDetailsDialog from '@/components/FoodDetailsDialog';
 
@@ -94,7 +95,9 @@ function Leaderboard() {
               Leaderboard
             </CardTitle>
             <CardDescription>
-              Amjonota has decided. A total of {totalVotes} votes casted.
+              {loading
+                ? 'Loading leaderboard stats...'
+                : `Amjonota has decided. A total of ${totalVotes} votes casted.`}
             </CardDescription>
           </div>
           <div className="flex w-full items-center gap-3 sm:w-auto">
@@ -110,8 +113,10 @@ function Leaderboard() {
         </CardHeader>
         <CardContent className="p-0">
           {loading ? (
-            <div role="status">
-              <span className="sr-only">Loading leaderboard...</span>
+            <div>
+              <div className="px-4 py-3">
+                <SlowLoadingStatus message="Loading leaderboard..." />
+              </div>
               <Table aria-hidden="true">
                 <TableHeader>
                   <TableRow className="bg-muted/30 hover:bg-muted/30">
