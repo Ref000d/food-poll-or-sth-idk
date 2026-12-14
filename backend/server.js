@@ -7,7 +7,7 @@ import matchUpRouter from './routes/matchup.js';
 import votesRouter from './routes/votes.js';
 import leaderboardRouter from './routes/leaderboard.js';
 
-const PORT = 3001;
+const PORT = process.env.PORT;
 
 const app = express();
 
