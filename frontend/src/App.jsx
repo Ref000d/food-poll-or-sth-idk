@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import About from './pages/About.jsx';
@@ -21,6 +21,45 @@ function App() {
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'));
   };
+
+
+  // Randomized Title emoji
+  useEffect(() => {
+    const foodEmojis = [
+      // Fruits
+      "🍇", "🍈", "🍉", "🍊", "🍋", "🍋‍🟩", "🍌", "🍍",
+      "🥭", "🍎", "🍏", "🍐", "🍑", "🍒", "🍓", "🫐",
+      "🥝", "🍅", "🫒", "🥥",
+    
+      // Vegetables
+      "🥑", "🍆", "🥔", "🥕", "🌽", "🌶️", "🫑", "🥒",
+      "🥬", "🥦", "🧄", "🧅", "🥜", "🫘", "🌰", "🫚",
+      "🫛", "🍄",
+    
+      // Prepared food & meals
+      "🍞", "🥐", "🥖", "🫓", "🥨", "🥯", "🥞", "🧇",
+      "🧀", "🍖", "🍗", "🥩", "🥓", "🍔", "🍟", "🍕",
+      "🌭", "🥪", "🌮", "🌯", "🫔", "🥙", "🧆", "🥚",
+      "🍳", "🥘", "🍲", "🫕", "🥣", "🥗", "🍿", "🧈",
+      "🧂", "🥫", "🍱", "🍘", "🍙", "🍚", "🍛", "🍜",
+      "🍝", "🍠", "🍢", "🍣", "🍤", "🍥", "🥮", "🍡",
+      "🥟", "🥠", "🥡",
+    
+      // Desserts & sweets
+      "🍦", "🍧", "🍨", "🍩", "🍪", "🎂", "🍰", "🧁",
+      "🥧", "🍫", "🍬", "🍭", "🍮", "🍯", "🍼",
+    
+      // Drinks
+      "🫖", "☕", "🍵", "🧃", "🥤", "🧋", "🍶", "🍺",
+      "🍻", "🥂", "🍷", "🥃", "🍸", "🍹", "🧉", "🧊",
+      "🥛", "🫗", "🧴",
+    
+      // Food-related extras
+      "🍽️", "🍴", "🥄", "🔪", "🏺"
+    ];
+    const emoji = foodEmojis[Math.floor(Math.random() * foodEmojis.length)];
+    document.title = `${emoji} Name suggest pls`;
+  }, []);
 
   return (
     <BrowserRouter>

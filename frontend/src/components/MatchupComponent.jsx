@@ -5,6 +5,13 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { useLocation } from 'react-router-dom';
 
+const notFoundImages = [
+  '/not_found_1.jpg',
+  '/not_found_2.jpg',
+  '/not_found_3.jpg',
+  '/not_found_4.jpg',
+];
+
 function MatchupComponent() {
   const location = useLocation();
   const [selectedId, setSelectedId] = useState(null);
@@ -85,7 +92,14 @@ function MatchupComponent() {
         setError('');
         setVoteError('');
         randomize_texts();
-        setMatchups(data.foods);
+        setMatchups(
+          data.foods.map((food) => {
+            if (typeof food.img_url === 'string' && food.img_url.trim()) return food;
+
+            const randomImage = notFoundImages[Math.floor(Math.random() * notFoundImages.length)];
+            return { ...food, img_url: randomImage };
+          }),
+        );
         setPairToken(data.token);
         setSelectedId(null);
       })
