@@ -66,7 +66,7 @@ function About() {
             <br /><br />
             If you have no idea what any of this means, congratulations! You are still a sane person. And that's also why I placed this at the very bottom so nobody would read it.
             <br /><br /> {/* reminds me of brbr deng ngl */}
-            Here is a <a className="text-green-600" target="_blank" href="https://www.youtube.com/watch?v=ALy6e7GbDRQ">guthib</a> link if you want to poke around.
+            Here is a <a className="text-green-600" target="_blank" href="https://github.com/Ref000d/food-poll-or-sth-idk">guthib</a> link if you want to poke around.
             <br />
             Almost all the images you see are yoinked from <a className="text-green-600" target="_blank" href="https://www.wikipedia.org/">Wikipedia</a>.
         </CardContent>
